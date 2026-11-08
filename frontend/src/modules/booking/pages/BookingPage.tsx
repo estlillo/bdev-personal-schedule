@@ -660,18 +660,29 @@ export function BookingPage() {
                 <fieldset className="booking-professionals-right">
                   <legend>Profesionales</legend>
                   <div className="professionals">
-                    {professionalsQuery.data.map((professional) => (
-                      <label key={professional.id}>
-                        <input
-                          type="checkbox"
-                          checked={selectedProfessionalIds.includes(professional.id)}
-                          onChange={(event) =>
-                            onToggleProfessional(professional.id, event.target.checked)
-                          }
-                        />
-                        {professional.displayName} ({professional.specialty ?? 'Sin especialidad'})
-                      </label>
-                    ))}
+                    {professionalsQuery.data.map((professional) => {
+                      const isSelected = selectedProfessionalIds.includes(professional.id);
+                      const inputId = `professional-${professional.id}`;
+                      return (
+                        <div key={professional.id} className="professional-chip-item">
+                          <input
+                            id={inputId}
+                            className="professional-chip-checkbox"
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={(event) =>
+                              onToggleProfessional(professional.id, event.target.checked)
+                            }
+                          />
+                          <label
+                            htmlFor={inputId}
+                            className={`professional-chip-label${isSelected ? ' is-selected' : ''}`}
+                          >
+                            {professional.displayName} ({professional.specialty ?? 'Sin especialidad'})
+                          </label>
+                        </div>
+                      );
+                    })}
                   </div>
                 </fieldset>
               </div>

@@ -1,7 +1,7 @@
 :root {
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: #1f2937;
-  background-color: #f5f7fb;
+  background-color: #e9eef5;
 }
 
 * {
@@ -10,6 +10,7 @@
 
 body {
   margin: 0;
+  background-color: rgb(234, 234, 234);
 }
 
 #root {
@@ -407,6 +408,51 @@ button.btn-danger:hover:not(:disabled) {
   max-height: 220px;
   overflow: auto;
   padding-right: 0.2rem;
+}
+
+.professional-chip-item {
+  position: relative;
+}
+
+.professional-chip-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.professional-chip-label {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  min-height: 2.15rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.professional-chip-label:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.professional-chip-label.is-selected {
+  border-color: #1d4ed8;
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.professional-chip-checkbox:focus-visible + .professional-chip-label {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
 }
 
 .batch-days {
