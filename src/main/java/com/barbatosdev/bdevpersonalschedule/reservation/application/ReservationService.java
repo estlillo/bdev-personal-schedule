@@ -104,18 +104,20 @@ public class ReservationService {
         LocalDateTime now = LocalDateTime.now(clock);
 
         List<Reservation> batch = new ArrayList<>();
-        for (LocalDate sessionDate : sessionDates) {
+        for (int i = 0; i < sessionDates.size(); i++) {
+            LocalDate sessionDate = sessionDates.get(i);
             LocalDateTime startsAt = sessionDate.atTime(command.startTime());
             LocalDateTime endsAt = sessionDate.atTime(command.endTime());
             ensureInstitutionalSlot(startsAt, endsAt);
 
+            String numberedReferenceCode = withSessionSequence(normalizedReferenceCode, i + 1, sessionDates.size());
 
             batch.add(new Reservation(
                 UUID.randomUUID(),
                 startsAt,
                 endsAt,
                 ReservationStatus.HOLD,
-                normalizedReferenceCode,
+                numberedReferenceCode,
                 normalizedDescription,
                 now,
                 now,
@@ -276,6 +278,13 @@ public class ReservationService {
         }
         String trimmed = value.trim();
         return trimmed.isEmpty() ? null : trimmed;
+    }
+
+    private String withSessionSequence(String referenceCode, int sessionNumber, int totalSessions) {
+        if (referenceCode == null) {
+            return null;
+        }
+        return referenceCode + " " + sessionNumber + "/" + totalSessions;
     }
 
 }

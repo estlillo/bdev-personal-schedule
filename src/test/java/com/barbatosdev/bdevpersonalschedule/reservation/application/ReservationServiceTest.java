@@ -189,6 +189,8 @@ class ReservationServiceTest {
 
         assertThat(created).hasSize(2);
         assertThat(created.get(0).status()).isEqualTo(ReservationStatus.HOLD);
+        assertThat(created.get(0).referenceCode()).isEqualTo("BATCH-TEST 1/2");
+        assertThat(created.get(1).referenceCode()).isEqualTo("BATCH-TEST 2/2");
     }
 
     @Test

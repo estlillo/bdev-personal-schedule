@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios';
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { AppMenu } from '../../../app/components/AppMenu';
 import {
   isProblemDetail,
   toProblemMessage,
@@ -147,12 +147,7 @@ export function ProfessionalsCrudPage() {
     <main className="page">
       <div className="page-header">
         <h1>Profesionales</h1>
-        <div className="actions">
-          <Link to="/booking">Ir a reservas</Link>
-          <Link to="/calendar">Calendario general</Link>
-          <Link to="/institutional-schedule">Configuracion institucional</Link>
-          <Link to="/availability">Definir disponibilidad</Link>
-        </div>
+        <AppMenu />
       </div>
       <p className="subtitle">Gestiona profesionales: crear, editar y activar/desactivar.</p>
 

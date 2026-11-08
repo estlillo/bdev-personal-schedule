@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios';
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { AppMenu } from '../../../app/components/AppMenu';
 import { fetchActiveProfessionals } from '../../booking/api/professionals.api';
 import type { Professional } from '../../booking/types/booking.types';
 import {
@@ -304,12 +304,7 @@ export function ProfessionalAvailabilityPage() {
     <main className="page">
       <div className="page-header">
         <h1>Disponibilidad por profesional</h1>
-        <div className="actions">
-          <Link to="/booking">Volver a reservas</Link>
-          <Link to="/calendar">Calendario general</Link>
-          <Link to="/institutional-schedule">Configuracion institucional</Link>
-          <Link to="/professionals">Gestionar profesionales</Link>
-        </div>
+        <AppMenu />
       </div>
       <p className="subtitle">
         Define horarios semanales y excepciones de agenda para un profesional.

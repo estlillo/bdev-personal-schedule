@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios';
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { AppMenu } from '../../../app/components/AppMenu';
 import {
   isProblemDetail,
   toProblemMessage,
@@ -224,11 +224,7 @@ export function InstitutionalSchedulePage() {
     <main className="page">
       <div className="page-header">
         <h1>Configuracion institucional</h1>
-        <div className="actions">
-          <Link to="/booking">Ir a reservas</Link>
-          <Link to="/calendar">Calendario general</Link>
-          <Link to="/availability">Disponibilidad profesional</Link>
-        </div>
+        <AppMenu />
       </div>
       <p className="subtitle">
         Gestiona el horario base y bloqueos generales (pausas, almuerzo, reuniones).

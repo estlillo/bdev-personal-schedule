@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios';
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { AppMenu } from '../../../app/components/AppMenu';
 import {
   isProblemDetail,
   toProblemMessage,
@@ -234,12 +234,7 @@ export function ReservationsCalendarPage() {
     <main className="page">
       <div className="page-header">
         <h1>Calendario general de reservas</h1>
-        <div className="actions">
-          <Link to="/booking">Ir a reservas</Link>
-          <Link to="/institutional-schedule">Configuracion institucional</Link>
-          <Link to="/availability">Definir disponibilidad</Link>
-          <Link to="/professionals">Gestionar profesionales</Link>
-        </div>
+        <AppMenu />
       </div>
 
       <p className="subtitle">
@@ -323,7 +318,10 @@ export function ReservationsCalendarPage() {
                                     {reservation.description?.trim() || 'Sin descripcion'}
                                   </p>
                                   <p className="reservation-card-professionals">
-                                    Profesionales: {professionalNames.join(', ')}
+                                    Profesionales:{' '}
+                                    <span className="reservation-card-professionals-names">
+                                      {professionalNames.join(', ')}
+                                    </span>
                                   </p>
                                 </article>
                               </button>

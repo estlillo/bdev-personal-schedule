@@ -225,6 +225,8 @@ class ReservationControllerIntegrationTest {
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.requestedSessions").value(2))
             .andExpect(jsonPath("$.createdSessions").value(2))
+            .andExpect(jsonPath("$.reservations[0].referenceCode").value("BATCH-001 1/2"))
+            .andExpect(jsonPath("$.reservations[1].referenceCode").value("BATCH-001 2/2"))
             .andExpect(jsonPath("$.reservations", hasSize(2)));
     }
 
@@ -278,6 +280,8 @@ class ReservationControllerIntegrationTest {
                     """.formatted(professionalId)))
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.createdSessions").value(5))
+            .andExpect(jsonPath("$.reservations[0].referenceCode").value("BATCH-FRI-001 1/5"))
+            .andExpect(jsonPath("$.reservations[4].referenceCode").value("BATCH-FRI-001 5/5"))
             .andReturn();
 
         JsonNode body = objectMapper.readTree(result.getResponse().getContentAsString());
