@@ -17,6 +17,25 @@ body {
   min-height: 100vh;
 }
 
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+}
+
+.app-footer {
+  border-top: 1px solid #d1d5db;
+  background: #e2e8f0;
+  color: #334155;
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 0.7rem 1rem;
+}
+
 .page {
   width: 100%;
   max-width: none;
